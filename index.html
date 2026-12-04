@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyUseTools — Premium All-in-One Utilities & Mini Games</title>
+    <meta name="description" content="FREE TO USE ✓ • 100% SAFE ✓ • IMAGE TO PDF ✓ • IMAGE COMPRESSOR ✓ • PASSWORD GENERATOR ✓ • EMI CALCULATOR ✓ • MINI GAMES ✓">
+    <meta property="og:title" content="DailyUseTools — Premium All-in-One Utilities">
+    <meta property="og:description" content="FREE TO USE ✓ • 100% SAFE ✓ • IMAGE TO PDF ✓ • IMAGE COMPRESSOR ✓ • PASSWORD GENERATOR ✓ • MINI GAMES ✓">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        :root {
+            --bg-obsidian: #08090D;
+            --bg-surface: #11131A;
+            --bg-surface-hover: #171A24;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-gold: rgba(212, 175, 55, 0.35);
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --gold-primary: #E5C158;
+            --gold-light: #F7E199;
+            --gold-glow: rgba(229, 193, 88, 0.14);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Cursor Glow */
+        #cursorGlow {
+            position: fixed;
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(229, 193, 88, 0.075) 0%, rgba(8, 9, 13, 0) 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Navbar */
+        header {
+            background: rgba(8, 9, 13, 0.8);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+            color: #08090D;
+            padding: 3px 9px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            box-shadow: 0 0 20px rgba(229, 193, 88, 0.25);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pill-badge {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--gold-light);
+            background: rgba(229, 193, 88, 0.08);
+            border: 1px solid var(--border-gold);
+            padding: 6px 14px;
+            border-radius: 999px;
+            letter-spacing: 0.03em;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 880px;
+            margin: 4rem auto 2.5rem;
+            text-align: center;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .trust-strip {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--gold-light);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            padding: 7px 16px;
+            border-radius: 999px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.1rem, 5vw, 3.6rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.12;
+            margin-bottom: 1.1rem;
+            background: linear-gradient(180deg, #FFFFFF 30%, #CBD5E1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Quick Filter & Search Bar */
+        .control-bar {
+            max-width: 720px;
+            margin: 0 auto 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-wrapper {
+            width: 100%;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.95rem 1.25rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 0 4px rgba(229, 193, 88, 0.08);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+            color: #08090D;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(229, 193, 88, 0.25);
+        }
+
+        /* AdSense Clean Slot */
+        .ad-slot {
+            max-width: 1180px;
+            margin: 0 auto 2.5rem;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ad-box {
+            background: rgba(17, 19, 26, 0.6);
+            border: 1px dashed rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 0.9rem;
+            text-align: center;
+            color: #64748B;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        /* Container & Grid */
+        .container {
+            max-width: 1180px;
+            margin: 0 auto 5rem;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold-primary);
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 1.4rem;
+            margin-bottom: 3.5rem;
+        }
+
+        /* Spotlight Card with Cursor Hover */
+        .tool-card {
+            position: relative;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tool-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(229, 193, 88, 0.13),
+                transparent 45%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+
+        .tool-card:hover::before {
+            opacity: 1;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-gold);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 25px rgba(229, 193, 88, 0.08);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.25rem;
+        }
+
+        .tool-icon {
+            width: 46px;
+            height: 46px;
+            background: rgba(229, 193, 88, 0.1);
+            border: 1px solid rgba(229, 193, 88, 0.25);
+            color: var(--gold-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 800;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .tool-card:hover .tool-icon {
+            transform: scale(1.08) rotate(-3deg);
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+            color: #08090D;
+        }
+
+        .tag-pill {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .tag-pill.game-tag {
+            background: rgba(229, 193, 88, 0.12);
+            color: var(--gold-light);
+            border: 1px solid rgba(229, 193, 88, 0.25);
+        }
+
+        .tool-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.45rem;
+            color: var(--text-main);
+        }
+
+        .tool-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .tool-action {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap 0.2s ease;
+        }
+
+        .tool-card:hover .tool-action {
+            gap: 10px;
+        }
+
+        /* Active Workspace */
+        .workspace {
+            display: none;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+            animation: slideUp 0.3s ease;
+        }
+
+        .workspace.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .workspace-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.75rem;
+            gap: 1rem;
+        }
+
+        .workspace-header h2 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--gold-light);
+        }
+
+        .btn-back {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--gold-primary);
+        }
+
+        /* Form Elements */
+        .input-group {
+            margin-bottom: 1.4rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        input[type="file"],
+        textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            background: #0B0D13;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--gold-primary);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--gold-primary);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+            color: #08090D;
+            border: none;
+            padding: 0.85rem 1.75rem;
+            border-radius: var(--radius-md);
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(229, 193, 88, 0.3);
+        }
+
+        .result-box {
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            background: #0B0D13;
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-md);
+            display: none;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            background: #0B0D13;
+            border: 1px solid var(--border-subtle);
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius-md);
+            flex: 1;
+            min-width: 130px;
+        }
+
+        .stat-item span {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .stat-item strong {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--gold-light);
+        }
+
+        /* Game Specific Styles */
+        .ttt-board {
+            display: grid;
+            grid-template-columns: repeat(3, 95px);
+            gap: 10px;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        .ttt-cell {
+            width: 95px;
+            height: 95px;
+            background: #0B0D13;
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .ttt-cell:hover {
+            border-color: var(--gold-primary);
+            background: #151822;
+        }
+
+        .reaction-pad {
+            width: 100%;
+            height: 220px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            user-select: none;
+            background: #161923;
+            border: 1px solid var(--border-subtle);
+            transition: background 0.15s;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 72px);
+            gap: 10px;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        .mem-card {
+            width: 72px;
+            height: 72px;
+            background: #0B0D13;
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .mem-card.flipped {
+            background: rgba(229, 193, 88, 0.18);
+            transform: scale(1.04);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            background: #06070A;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-links {
+            margin-top: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin: 0 12px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-light);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursorGlow"></div>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="closeTool(); return false;">
+                <span class="logo-badge">DT</span> DailyUseTools
+            </a>
+            <div class="nav-right">
+                <span class="pill-badge">FREE TO USE ✓ • 100% SAFE ✓</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="heroSection">
+        <div class="trust-strip">
+            FREE TO USE ✓ &nbsp;•&nbsp; 100% SAFE ✓ &nbsp;•&nbsp; NO SIGNUP ✓ &nbsp;•&nbsp; INSTANT TOOLS &amp; GAMES ✓
+        </div>
+        <h1>Smart daily utilities &amp; <span>instant mini games.</span></h1>
+        <p>Everything runs privately inside your browser with zero server uploads. Boost your productivity or take a quick break with built-in brain games.</p>
+
+        <div class="control-bar">
+            <div class="search-wrapper">
+                <input type="text" id="toolSearch" class="search-input" placeholder="Search tools or games (e.g. PDF, Compressor, Password, Tic Tac Toe)..." oninput="filterCards()">
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" onclick="setCategory('all', this)">All (10)</button>
+                <button class="tab-btn" onclick="setCategory('utility', this)">Daily Utilities (7)</button>
+                <button class="tab-btn" onclick="setCategory('game', this)">Mini Games (3)</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="ad-slot">
+        <div class="ad-box">Advertisement Space (728x90 / Responsive AdSense Banner)</div>
+    </div>
+
+    <main class="container">
+        <!-- Active Tool / Game Workspace -->
+        <div class="workspace" id="toolWorkspace">
+            <div class="workspace-header">
+                <h2 id="workspaceTitle">Tool Name</h2>
+                <button class="btn-back" onclick="closeTool()">← Back to All</button>
+            </div>
+            <div id="workspaceContent"></div>
+        </div>
+
+        <div id="catalogWrapper">
+            <div class="section-label" id="utilHeading">✦ Essential Daily Utilities</div>
+            <div class="tools-grid" id="utilityGrid">
+                <div class="tool-card" data-cat="utility" data-name="image compressor photo size kb mb" onclick="openTool('compressor')">
+                    <div>
+                        <div class="card-top">
+                            <div class="tool-icon">IMG</div>
+                            <span class="tag-pill">Utility</span>
+                        </div>
+                        <h3>Image Compressor</h3>
+                        <p>Reduce JPG, PNG &amp; WEBP file size cleanly without losing visual sharpness.</p>
+                    </div>
+                    <span class="tool-action">Launch Tool →</span>
+                </div>
+
+                <div class="tool-card" data-cat="utility" data-name="image to pdf converter photos document" onclick="openTool('pdf')">
+                    <div>
+                        <div class="card-top">
+                            <div class="tool-icon">PDF</div>
+                            <span class="tag-pill">Utility</span>
+                        </div>
+                        <h3>Image to PDF Converter</h3>
+                        <p>Merge one or multiple photos into a crisp, ready-to-share PDF file.</p>
+                    </div>
+                    <span class="tool-action">Launch Tool →</span>
+                </div>
+
+                <div class="tool-card" data-cat="utility" data-name="qr code generator link url wifi" onclick="openTool('qr')">
+                    <div>
+                        <div class="card-top">
+                            <div class="tool-icon">QR</div>
+                            <span class="tag-pill">Utility</span>
+                        </div>
+                        <h3>QR Code Generator</h3>
+                        <p>Generate instant high-contrast QR codes for any link, text, or contact.</p>
+                    </div>
+                    <span class="tool-action">Launch Tool →</span>
+                </div>
+
+                <div class="tool-card" data-cat="utility" data-name="password generator strong security random" onclick="openTool('password')">
+                    <div>
+                        <div class="card-top">
+                            <div class="tool-icon">KEY</div>
+                            <span class="tag-pill">Security</span>
+                        </div>
+                        <h3>Strong Password Generator</h3>
+                        <p>Create unbreakable random passwords with custom length and symbols.</p>
+                    </div>
+                    <span class="tool-action">Launch Tool →</span>
+                </div>
+
+                <div class="tool-card" data-cat="utility" data-name="emi loan calculator finance interest monthly" onclick="openTool('emi')">
+                    <div>
+                        <div class="card-top">
+                            <div class="tool-icon">EMI</div>
+                            <span class="tag-pill">Finance</span>
+                        </div>
+                        <h3>EMI &amp; Loan Calculator</h3>
+                        <p>Calculate exact monthly EMI, total interest, and total payable amount.</p>
+                    </div>
+                    <span class="tool-action">Launch Tool →</span>
+                </div>
+
+                <div class="tool-card" data-cat="utility" data-name="age calculator date of birth years months days" onclick="openTool('age')">
+                    <div>
+                        <div class="card-top">
+                            <div class="tool-icon">AGE</div>
+                            <span class="tag-pill">Utility</span>
+                        </div>
+                        <h3>Exact Age Calculator</h3>
+                        <p>Find your exact age in years, months, and days from your birth date.</p>
+                    </div>
+                    <span class="tool-action">Launch Tool →</span>
+                </div>
+
+                <div class="tool-card" data-cat="utility" data-name="word character sentence counter text" onclick="openTool('word')">
+                    <div>
+                        <div class="card-top">
+                            <div class="tool-icon">TXT</div>
+                            <span class="tag-pill">Writing</span>
+                        </div>
+                        <h3>Word &amp; Character Counter</h3>
+                        <p>Live word, character, and sentence counter for essays, posts, and SEO.</p>
+                    </div>
+                    <span class="tool-action">Launch Tool →</span>
+                </div>
+            </div>
+
+            <div class="section-label" id="gameHeading">✦ Take a Break — Mini Games</div>
+            <div class="tools-grid" id="gameGrid">
+                <div class="tool-card" data-cat="game" data-name="tic tac toe x o game play ai" onclick="openTool('ttt')">
+                    <div>
+                        <div class="card-top">
+                            <div class="tool-icon">X/O</div>
+                            <span class="tag-pill game-tag">Game</span>
+                        </div>
+                        <h3>Tic-Tac-Toe vs AI</h3>
+                        <p>Classic strategy game. Challenge the smart built-in bot when you need a break.</p>
+                    </div>
+                    <span class="tool-action">Play Now →</span>
+                </div>
+
+                <div class="tool-card" data-cat="game" data-name="reaction speed test reflex milliseconds game" onclick="openTool('reaction')">
+                    <div>
+                        <div class="card-top">
+                            <div class="tool-icon">⚡</div>
+                            <span class="tag-pill game-tag">Game</span>
+                        </div>
+                        <h3>Reflex Speed Test</h3>
+                        <p>Test how fast your brain reacts in milliseconds when the screen turns gold.</p>
+                    </div>
+                    <span class="tool-action">Play Now →</span>
+                </div>
+
+                <div class="tool-card" data-cat="game" data-name="memory card match brain puzzle game" onclick="openTool('memory')">
+                    <div>
+                        <div class="card-top">
+                            <div class="tool-icon">◈</div>
+                            <span class="tag-pill game-tag">Game</span>
+                        </div>
+                        <h3>Gold Memory Match</h3>
+                        <p>Flip cards and match all symbol pairs in the fewest possible moves.</p>
+                    </div>
+                    <span class="tool-action">Play Now →</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="ad-slot">
+        <div class="ad-box">Advertisement Space (Responsive Bottom Ad Unit)</div>
+    </div>
+
+    <footer>
+        <p><strong>DailyUseTools</strong> — FREE TO USE ✓ • 100% SAFE ✓ • PRIVACY FIRST ✓</p>
+        <div class="footer-links">
+            <a href="#" onclick="alert('Privacy Policy: 100% Browser-Based. Your files and data never leave your device.'); return false;">Privacy Policy</a>
+            <a href="#" onclick="alert('Terms: Free for everyday personal and professional use.'); return false;">Terms of Use</a>
+            <a href="#" onclick="alert('Contact: dailyusetools@github.io'); return false;">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Ambient Cursor Glow + Spotlight Card Tracking
+        const cursorGlow = document.getElementById('cursorGlow');
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+
+        document.querySelectorAll('.tool-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+
+        // 2. Category & Search Filter
+        let currentCat = 'all';
+        function setCategory(cat, btn) {
+            currentCat = cat;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            filterCards();
+        }
+
+        function filterCards() {
+            const q = document.getElementById('toolSearch').value.toLowerCase().trim();
+            document.querySelectorAll('.tool-card').forEach(card => {
+                const matchCat = (currentCat === 'all' || card.dataset.cat === currentCat);
+                const matchText = (card.dataset.name.includes(q) || card.innerText.toLowerCase().includes(q));
+                card.style.display = (matchCat && matchText) ? 'flex' : 'none';
+            });
+
+            document.getElementById('utilHeading').style.display = (currentCat === 'game') ? 'none' : 'flex';
+            document.getElementById('gameHeading').style.display = (currentCat === 'utility') ? 'none' : 'flex';
+        }
+
+        // 3. Workspace Navigation
+        const workspace = document.getElementById('toolWorkspace');
+        const workspaceTitle = document.getElementById('workspaceTitle');
+        const workspaceContent = document.getElementById('workspaceContent');
+        const catalogWrapper = document.getElementById('catalogWrapper');
+        const heroSection = document.getElementById('heroSection');
+
+        function closeTool() {
+            workspace.classList.remove('active');
+            catalogWrapper.style.display = 'block';
+            heroSection.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openTool(tool) {
+            catalogWrapper.style.display = 'none';
+            heroSection.style.display = 'none';
+            workspace.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (tool === 'compressor') {
+                workspaceTitle.innerText = 'Image Compressor';
+                workspaceContent.innerHTML = `
+                    <div class="input-group">
+                        <label>Select Image (JPG, PNG, WEBP)</label>
+                        <input type="file" id="compInput" accept="image/*">
+                    </div>
+                    <div class="input-group">
+                        <label>Compression Quality: <span id="qualVal" style="color:var(--gold-light)">70</span>%</label>
+                        <input type="range" id="compQuality" min="10" max="95" value="70" oninput="document.getElementById('qualVal').innerText = this.value">
+                    </div>
+                    <button class="btn-gold" onclick="compressImage()">Compress Image</button>
+                    <div class="result-box" id="compResult"></div>
+                `;
+            }
+            else if (tool === 'pdf') {
+                workspaceTitle.innerText = 'Image to PDF Converter';
+                workspaceContent.innerHTML = `
+                    <div class="input-group">
+                        <label>Select One or Multiple Photos</label>
+                        <input type="file" id="pdfInput" accept="image/*" multiple>
+                    </div>
+                    <button class="btn-gold" onclick="generatePDF()">Convert &amp; Download PDF</button>
+                    <p id="pdfStatus" style="margin-top:1rem; font-size:0.9rem; color:var(--gold-light);"></p>
+                `;
+            }
+            else if (tool === 'qr') {
+                workspaceTitle.innerText = 'QR Code Generator';
+                workspaceContent.innerHTML = `
+                    <div class="input-group">
+                        <label>Enter Website URL or Text</label>
+                        <input type="text" id="qrText" placeholder="https://example.com">
+                    </div>
+                    <button class="btn-gold" onclick="makeQR()">Generate QR Code</button>
+                    <div class="result-box" id="qrResult" style="text-align:center;">
+                        <div id="qrcode" style="display:inline-block; padding:14px; background:#fff; border-radius:12px;"></div>
+                    </div>
+                `;
+            }
+            else if (tool === 'password') {
+                workspaceTitle.innerText = 'Strong Password Generator';
+                workspaceContent.innerHTML = `
+                    <div class="input-group">
+                        <label>Password Length: <span id="passLenVal" style="color:var(--gold-light)">16</span> characters</label>
+                        <input type="range" id="passLen" min="8" max="32" value="16" oninput="document.getElementById('passLenVal').innerText = this.value">
+                    </div>
+                    <button class="btn-gold" onclick="genPassword()">Generate Password</button>
+                    <div class="result-box" id="passResult" style="display:block; margin-top:1.5rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <code id="passOutput" style="font-size:1.2rem; color:var(--gold-light); word-break:break-all;">Click Generate</code>
+                            <button class="btn-back" onclick="copyPass()">Copy</button>
+                        </div>
+                    </div>
+                `;
+                genPassword();
+            }
+            else if (tool === 'emi') {
+                workspaceTitle.innerText = 'EMI & Loan Calculator';
+                workspaceContent.innerHTML = `
+                    <div class="input-group">
+                        <label>Loan Amount (₹)</label>
+                        <input type="number" id="loanAmt" placeholder="500000" value="500000">
+                    </div>
+                    <div class="input-group">
+                        <label>Annual Interest Rate (%)</label>
+                        <input type="number" id="loanRate" step="0.1" placeholder="8.5" value="8.5">
+                    </div>
+                    <div class="input-group">
+                        <label>Tenure (Years)</label>
+                        <input type="number" id="loanYears" placeholder="5" value="5">
+                    </div>
+                    <button class="btn-gold" onclick="calcEMI()">Calculate EMI</button>
+                    <div class="stats-row" id="emiStats" style="display:none; margin-top:1.5rem;">
+                        <div class="stat-item"><span>Monthly EMI</span><strong id="emiMonthly">₹0</strong></div>
+                        <div class="stat-item"><span>Total Interest</span><strong id="emiInterest">₹0</strong></div>
+                        <div class="stat-item"><span>Total Payment</span><strong id="emiTotal">₹0</strong></div>
+                    </div>
+                `;
+            }
+            else if (tool === 'age') {
+                workspaceTitle.innerText = 'Exact Age Calculator';
+                workspaceContent.innerHTML = `
+                    <div class="input-group">
+                        <label>Select Your Date of Birth</label>
+                        <input type="date" id="dobInput">
+                    </div>
+                    <button class="btn-gold" onclick="calculateAge()">Calculate Exact Age</button>
+                    <div class="result-box" id="ageResult"></div>
+                `;
+            }
+            else if (tool === 'word') {
+                workspaceTitle.innerText = 'Word & Character Counter';
+                workspaceContent.innerHTML = `
+                    <div class="input-group">
+                        <label>Type or paste your text below</label>
+                        <textarea id="wordInput" rows="7" placeholder="Start typing or paste text here..." oninput="countWords()"></textarea>
+                    </div>
+                    <div class="stats-row">
+                        <div class="stat-item"><span>Words</span><strong id="wCount">0</strong></div>
+                        <div class="stat-item"><span>Characters</span><strong id="cCount">0</strong></div>
+                        <div class="stat-item"><span>Sentences</span><strong id="sCount">0</strong></div>
+                    </div>
+                `;
+            }
+            else if (tool === 'ttt') {
+                workspaceTitle.innerText = 'Tic-Tac-Toe vs Smart AI';
+                workspaceContent.innerHTML = `
+                    <p style="text-align:center; color:var(--text-muted);" id="tttStatus">Your Turn (You are X)</p>
+                    <div class="ttt-board" id="tttBoard"></div>
+                    <div style="text-align:center;">
+                        <button class="btn-gold" onclick="initTTT()">Restart Game</button>
+                    </div>
+                `;
+                initTTT();
+            }
+            else if (tool === 'reaction') {
+                workspaceTitle.innerText = 'Reflex Speed Test';
+                workspaceContent.innerHTML = `
+                    <div class="reaction-pad" id="reactionPad" onclick="handleReactionClick()">
+                        Click anywhere in this box to start!<br>
+                        <span style="font-size:0.85rem; color:var(--text-muted); margin-top:8px;">Wait for GOLD color, then tap as fast as you can.</span>
+                    </div>
+                `;
+                resetReaction();
+            }
+            else if (tool === 'memory') {
+                workspaceTitle.innerText = 'Gold Memory Match';
+                workspaceContent.innerHTML = `
+                    <p style="text-align:center; color:var(--text-muted);">Moves: <strong id="memMoves" style="color:var(--gold-light)">0</strong></p>
+                    <div class="memory-grid" id="memoryGrid"></div>
+                    <div style="text-align:center;">
+                        <button class="btn-gold" onclick="initMemory()">Shuffle &amp; Restart</button>
+                    </div>
+                `;
+                initMemory();
+            }
+        }
+
+        // --- UTILITY FUNCTIONS ---
+        function compressImage() {
+            const fileInput = document.getElementById('compInput');
+            const quality = document.getElementById('compQuality').value / 100;
+            const resBox = document.getElementById('compResult');
+            if (!fileInput.files || !fileInput.files[0]) return alert('Please select an image first.');
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.src = e.target.result;
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    canvas.getContext('2d').drawImage(img, 0, 0);
+                    canvas.toBlob(function(blob) {
+                        const url = URL.createObjectURL(blob);
+                        resBox.style.display = 'block';
+                        resBox.innerHTML = `
+                            <p style="margin-bottom:12px;">Original: <strong>${(file.size/1024).toFixed(1)} KB</strong> → Compressed: <strong style="color:var(--gold-light)">${(blob.size/1024).toFixed(1)} KB</strong></p>
+                            <a href="${url}" download="compressed-dailyusetools.jpg" class="btn-gold">Download Compressed Image</a>
+                        `;
+                    }, 'image/jpeg', quality);
+                };
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function generatePDF() {
+            const input = document.getElementById('pdfInput');
+            const status = document.getElementById('pdfStatus');
+            if (!input.files || !input.files.length) return alert('Please select at least one image.');
+            status.innerText = 'Generating PDF...';
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF();
+            for (let i = 0; i < input.files.length; i++) {
+                const imgData = await new Promise(res => {
+                    const r = new FileReader();
+                    r.onload = e => res(e.target.result);
+                    r.readAsDataURL(input.files[i]);
+                });
+                if (i > 0) pdf.addPage();
+                const props = pdf.getImageProperties(imgData);
+                const w = pdf.internal.pageSize.getWidth();
+                const h = (props.height * w) / props.width;
+                pdf.addImage(imgData, 'JPEG', 0, 0, w, h);
+            }
+            pdf.save('DailyUseTools-Document.pdf');
+            status.innerText = 'PDF Downloaded Successfully ✓';
+        }
+
+        function makeQR() {
+            const text = document.getElementById('qrText').value.trim();
+            if (!text) return alert('Please enter a URL or text.');
+            document.getElementById('qrResult').style.display = 'block';
+            const box = document.getElementById('qrcode');
+            box.innerHTML = '';
+            new QRCode(box, { text: text, width: 180, height: 180 });
+        }
+
+        function genPassword() {
+            const len = parseInt(document.getElementById('passLen').value);
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?";
+            let pass = "";
+            for (let i = 0; i < len; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
+            document.getElementById('passOutput').innerText = pass;
+        }
+
+        function copyPass() {
+            navigator.clipboard.writeText(document.getElementById('passOutput').innerText);
+            alert('Password Copied!');
+        }
+
+        function calcEMI() {
+            const P = parseFloat(document.getElementById('loanAmt').value);
+            const R = parseFloat(document.getElementById('loanRate').value) / 12 / 100;
+            const N = parseFloat(document.getElementById('loanYears').value) * 12;
+            if (!P || !R || !N) return alert('Please enter valid numbers.');
+            const emi = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+            const total = emi * N;
+            const interest = total - P;
+            document.getElementById('emiStats').style.display = 'flex';
+            document.getElementById('emiMonthly').innerText = '₹' + Math.round(emi).toLocaleString('en-IN');
+            document.getElementById('emiInterest').innerText = '₹' + Math.round(interest).toLocaleString('en-IN');
+            document.getElementById('emiTotal').innerText = '₹' + Math.round(total).toLocaleString('en-IN');
+        }
+
+        function calculateAge() {
+            const dobVal = document.getElementById('dobInput').value;
+            if (!dobVal) return alert('Please select your date of birth.');
+            const dob = new Date(dobVal);
+            const today = new Date();
+            let years = today.getFullYear() - dob.getFullYear();
+            let months = today.getMonth() - dob.getMonth();
+            let days = today.getDate() - dob.getDate();
+            if (days < 0) { months--; days += new Date(today.getFullYear(), today.getMonth(), 0).getDate(); }
+            if (months < 0) { years--; months += 12; }
+            const res = document.getElementById('ageResult');
+            res.style.display = 'block';
+            res.innerHTML = `<h3 style="color:var(--gold-light); font-size:1.35rem;">${years} Years, ${months} Months, ${days} Days</h3>`;
+        }
+
+        function countWords() {
+            const text = document.getElementById('wordInput').value.trim();
+            document.getElementById('cCount').innerText = text.length;
+            document.getElementById('wCount').innerText = text ? text.split(/\s+/).length : 0;
+            document.getElementById('sCount').innerText = text ? text.split(/[.!?]+/).filter(Boolean).length : 0;
+        }
+
+        // --- MINI GAMES LOGIC ---
+        // Game 1: Tic-Tac-Toe
+        let tttState = Array(9).fill('');
+        let tttActive = true;
+        function initTTT() {
+            tttState = Array(9).fill('');
+            tttActive = true;
+            document.getElementById('tttStatus').innerText = 'Your Turn (You are X)';
+            renderTTT();
+        }
+        function renderTTT() {
+            const board = document.getElementById('tttBoard');
+            board.innerHTML = '';
+            tttState.forEach((val, idx) => {
+                const cell = document.createElement('div');
+                cell.className = 'ttt-cell';
+                cell.innerText = val;
+                cell.style.color = val === 'O' ? '#94A3B8' : 'var(--gold-light)';
+                cell.onclick = () => playTTT(idx);
+                board.appendChild(cell);
+            });
+        }
+        function checkWinner(b) {
+            const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+            for (let [a,c,d] of wins) if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+            return b.includes('') ? null : 'Draw';
+        }
+        function playTTT(idx) {
+            if (!tttActive || tttState[idx]) return;
+            tttState[idx] = 'X';
+            renderTTT();
+            let res = checkWinner(tttState);
+            if (res) return endTTT(res);
+
+            const empty = tttState.map((v, i) => v === '' ? i : null).filter(v => v !== null);
+            const aiMove = empty[Math.floor(Math.random() * empty.length)];
+            tttState[aiMove] = 'O';
+            renderTTT();
+            res = checkWinner(tttState);
+            if (res) endTTT(res);
+        }
+        function endTTT(res) {
+            tttActive = false;
+            document.getElementById('tttStatus').innerText = res === 'Draw' ? "It's a Draw!" : (res === 'X' ? 'You Won! 🏆' : 'AI Won! Try Again');
+        }
+
+        // Game 2: Reaction Test
+        let reactState = 'idle', reactTimer = null, reactStart = 0;
+        function resetReaction() { reactState = 'idle'; clearTimeout(reactTimer); }
+        function handleReactionClick() {
+            const pad = document.getElementById('reactionPad');
+            if (reactState === 'idle' || reactState === 'done') {
+                reactState = 'waiting';
+                pad.style.background = '#2A1215';
+                pad.style.color = '#FCA5A5';
+                pad.innerHTML = 'Wait for GOLD...';
+                reactTimer = setTimeout(() => {
+                    reactState = 'ready';
+                    reactStart = performance.now();
+                    pad.style.background = 'linear-gradient(135deg, #F7E199, #E5C158)';
+                    pad.style.color = '#08090D';
+                    pad.innerHTML = 'TAP NOW!';
+                }, 1500 + Math.random() * 2500);
+            } else if (reactState === 'waiting') {
+                clearTimeout(reactTimer);
+                reactState = 'done';
+                pad.style.background = '#161923';
+                pad.style.color = '#F8FAFC';
+                pad.innerHTML = 'Too early! Click to try again.';
+            } else if (reactState === 'ready') {
+                const ms = Math.round(performance.now() - reactStart);
+                reactState = 'done';
+                pad.style.background = '#161923';
+                pad.style.color = 'var(--gold-light)';
+                pad.innerHTML = `${ms} ms ⚡<br><span style="font-size:0.85rem; color:var(--text-muted); margin-top:6px;">Click to test again</span>`;
+            }
+        }
+
+        // Game 3: Memory Match
+        const symbols = ['★','♦','♠','♣','☀','☾','⚡','♛'];
+        let memCards = [], flipped = [], matched = 0, moves = 0, lockBoard = false;
+        function initMemory() {
+            memCards = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+            flipped = []; matched = 0; moves = 0; lockBoard = false;
+            document.getElementById('memMoves').innerText = '0';
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            memCards.forEach((sym, i) => {
+                const card = document.createElement('div');
+                card.className = 'mem-card';
+                card.dataset.idx = i;
+                card.innerText = '?';
+                card.onclick = () => flipMem(card, sym);
+                grid.appendChild(card);
+            });
+        }
+        function flipMem(card, sym) {
+            if (lockBoard || card.classList.contains('flipped')) return;
+            card.classList.add('flipped');
+            card.innerText = sym;
+            flipped.push({ card, sym });
+            if (flipped.length === 2) {
+                moves++;
+                document.getElementById('memMoves').innerText = moves;
+                if (flipped[0].sym === flipped[1].sym) {
+                    matched += 2;
+                    flipped = [];
+                    if (matched === memCards.length) setTimeout(() => alert(`Completed in ${moves} moves! 🏆`), 200);
+                } else {
+                    lockBoard = true;
+                    setTimeout(() => {
+                        flipped[0].card.classList.remove('flipped'); flipped[0].card.innerText = '?';
+                        flipped[1].card.classList.remove('flipped'); flipped[1].card.innerText = '?';
+                        flipped = [];
+                        lockBoard = false;
+                    }, 650);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
